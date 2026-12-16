@@ -1,0 +1,381 @@
+{
+ "tree": {
+  "minimax_choice": "Main Ave (A)",
+  "minimax_values": {
+   "Main Ave (A)": 8,
+   "Market St (B)": 5,
+   "Riverside (C)": 6
+  },
+  "expectimax_choice": "Riverside (C)",
+  "expectimax_values": {
+   "Main Ave (A)": 9.6,
+   "Market St (B)": 8.8,
+   "Riverside (C)": 11.0
+  },
+  "alphabeta_choice": "Main Ave (A)",
+  "alphabeta_value": 8,
+  "pruned": [
+   [
+    "Market St (B)",
+    "clear",
+    15
+   ],
+   [
+    "Market St (B)",
+    "road works",
+    9
+   ],
+   [
+    "Riverside (C)",
+    "wind",
+    11
+   ]
+  ],
+  "trace": [
+   [
+    "Root",
+    "MAX",
+    "-inf",
+    "+inf",
+    "-",
+    "start: alpha=-inf, beta=+inf"
+   ],
+   [
+    "Main Ave (A)",
+    "MIN",
+    "-inf",
+    "+inf",
+    "-",
+    "inherits (alpha, beta) from Root"
+   ],
+   [
+    "Main Ave (A) / blocked lane",
+    "leaf",
+    "-inf",
+    "+inf",
+    "8",
+    "beta = min(+inf, 8) = 8"
+   ],
+   [
+    "Main Ave (A) / red lights",
+    "leaf",
+    "-inf",
+    "8",
+    "12",
+    "beta = min(8, 12) = 8"
+   ],
+   [
+    "Main Ave (A) / clear",
+    "leaf",
+    "-inf",
+    "8",
+    "10",
+    "beta = min(8, 10) = 8"
+   ],
+   [
+    "Root",
+    "MAX",
+    "-inf",
+    "+inf",
+    "8",
+    "alpha = max(-inf, 8) = 8"
+   ],
+   [
+    "Market St (B)",
+    "MIN",
+    "8",
+    "+inf",
+    "-",
+    "inherits (alpha, beta) from Root"
+   ],
+   [
+    "Market St (B) / crowd",
+    "leaf",
+    "8",
+    "+inf",
+    "5",
+    "beta = min(+inf, 5) = 5"
+   ],
+   [
+    "Market St (B)",
+    "MIN",
+    "8",
+    "5",
+    "5",
+    "PRUNE: beta=5 <= alpha=8 -> skip clear(15), road works(9)"
+   ],
+   [
+    "Root",
+    "MAX",
+    "8",
+    "+inf",
+    "5",
+    "alpha = max(8, 5) = 8"
+   ],
+   [
+    "Riverside (C)",
+    "MIN",
+    "8",
+    "+inf",
+    "-",
+    "inherits (alpha, beta) from Root"
+   ],
+   [
+    "Riverside (C) / clear",
+    "leaf",
+    "8",
+    "+inf",
+    "14",
+    "beta = min(+inf, 14) = 14"
+   ],
+   [
+    "Riverside (C) / closed gate",
+    "leaf",
+    "8",
+    "14",
+    "6",
+    "beta = min(14, 6) = 6"
+   ],
+   [
+    "Riverside (C)",
+    "MIN",
+    "8",
+    "6",
+    "6",
+    "PRUNE: beta=6 <= alpha=8 -> skip wind(11)"
+   ],
+   [
+    "Root",
+    "MAX",
+    "8",
+    "+inf",
+    "6",
+    "alpha = max(8, 6) = 8"
+   ]
+  ],
+  "probs": [
+   0.5,
+   0.3,
+   0.2
+  ]
+ },
+ "nodes_vs_depth": {
+  "minimax": [
+   {
+    "depth": 1,
+    "action": "Right",
+    "value": 44,
+    "nodes": 4,
+    "ms": 0.51989999997204
+   },
+   {
+    "depth": 2,
+    "action": "Right",
+    "value": 44,
+    "nodes": 19,
+    "ms": 0.05870000001095832
+   },
+   {
+    "depth": 3,
+    "action": "Right",
+    "value": 42,
+    "nodes": 49,
+    "ms": 0.8344999999962965
+   },
+   {
+    "depth": 4,
+    "action": "Up",
+    "value": 40,
+    "nodes": 199,
+    "ms": 0.37689999999201973
+   },
+   {
+    "depth": 5,
+    "action": "Up",
+    "value": 38,
+    "nodes": 624,
+    "ms": 1.665800000012041
+   },
+   {
+    "depth": 6,
+    "action": "Up",
+    "value": 36,
+    "nodes": 2710,
+    "ms": 5.177900000035152
+   },
+   {
+    "depth": 7,
+    "action": "Right",
+    "value": 38,
+    "nodes": 7356,
+    "ms": 22.556400000041776
+   },
+   {
+    "depth": 8,
+    "action": "Right",
+    "value": 34,
+    "nodes": 29767,
+    "ms": 62.6803000000109
+   }
+  ],
+  "alphabeta": [
+   {
+    "depth": 1,
+    "action": "Right",
+    "value": 44,
+    "nodes": 4,
+    "ms": 0.02200000000129876
+   },
+   {
+    "depth": 2,
+    "action": "Right",
+    "value": 44,
+    "nodes": 15,
+    "ms": 0.06739999997762425
+   },
+   {
+    "depth": 3,
+    "action": "Right",
+    "value": 42,
+    "nodes": 37,
+    "ms": 0.09760000000369473
+   },
+   {
+    "depth": 4,
+    "action": "Up",
+    "value": 40,
+    "nodes": 99,
+    "ms": 0.23700000002691013
+   },
+   {
+    "depth": 5,
+    "action": "Up",
+    "value": 38,
+    "nodes": 386,
+    "ms": 0.8080999999720007
+   },
+   {
+    "depth": 6,
+    "action": "Up",
+    "value": 36,
+    "nodes": 833,
+    "ms": 1.9151999999849068
+   },
+   {
+    "depth": 7,
+    "action": "Right",
+    "value": 38,
+    "nodes": 2541,
+    "ms": 8.15639999996165
+   },
+   {
+    "depth": 8,
+    "action": "Right",
+    "value": 34,
+    "nodes": 4868,
+    "ms": 10.864699999956429
+   }
+  ],
+  "expectimax": [
+   {
+    "depth": 1,
+    "action": "Right",
+    "value": 44,
+    "nodes": 4,
+    "ms": 0.012099999992187804
+   },
+   {
+    "depth": 2,
+    "action": "Right",
+    "value": 44.0,
+    "nodes": 19,
+    "ms": 0.06520000005139082
+   },
+   {
+    "depth": 3,
+    "action": "Right",
+    "value": 45.2,
+    "nodes": 49,
+    "ms": 0.10240000000294458
+   },
+   {
+    "depth": 4,
+    "action": "Right",
+    "value": 45.36,
+    "nodes": 199,
+    "ms": 0.3807999999594358
+   },
+   {
+    "depth": 5,
+    "action": "Right",
+    "value": 45.68,
+    "nodes": 624,
+    "ms": 1.0623999999666012
+   },
+   {
+    "depth": 6,
+    "action": "Right",
+    "value": 45.68,
+    "nodes": 2710,
+    "ms": 5.243099999972856
+   },
+   {
+    "depth": 7,
+    "action": "Right",
+    "value": 45.808,
+    "nodes": 7356,
+    "ms": 15.318100000001778
+   },
+   {
+    "depth": 8,
+    "action": "Right",
+    "value": 45.6408,
+    "nodes": 29767,
+    "ms": 69.16369999999006
+   }
+  ]
+ },
+ "simulation": {
+  "alphabeta|adversarial": {
+   "games": 1,
+   "win_rate": 1.0,
+   "crash_rate": 0.0,
+   "timeout_rate": 0.0,
+   "avg_score": 82.0,
+   "avg_turns": 18.0,
+   "avg_nodes_per_game": 7103.0,
+   "seconds": 0.054882000000020525
+  },
+  "alphabeta|random": {
+   "games": 150,
+   "win_rate": 0.38,
+   "crash_rate": 0.0,
+   "timeout_rate": 0.62,
+   "avg_score": -1.7733333333333334,
+   "avg_turns": 27.373333333333335,
+   "avg_nodes_per_game": 15364.633333333333,
+   "seconds": 7.517351700000006
+  },
+  "expectimax|adversarial": {
+   "games": 1,
+   "win_rate": 0.0,
+   "crash_rate": 1.0,
+   "timeout_rate": 0.0,
+   "avg_score": -100.0,
+   "avg_turns": 5.0,
+   "avg_nodes_per_game": 13775.0,
+   "seconds": 0.03900290000001405
+  },
+  "expectimax|random": {
+   "games": 150,
+   "win_rate": 0.9866666666666667,
+   "crash_rate": 0.013333333333333334,
+   "timeout_rate": 0.0,
+   "avg_score": 85.34666666666666,
+   "avg_turns": 12.1,
+   "avg_nodes_per_game": 59400.72,
+   "seconds": 26.733500200000037
+  }
+ },
+ "simulation_depth": 6
+}

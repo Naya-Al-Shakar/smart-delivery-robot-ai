@@ -1,0 +1,43 @@
+{
+ "perceptron_averaged": {
+  "task": "on time (+1) vs late (-1)",
+  "epochs": 30,
+  "alpha": 1.0,
+  "test_accuracy": 0.8622222222222222
+ },
+ "linear_regression_gd": {
+  "task": "delivery time (minutes)",
+  "lr": 0.1,
+  "epochs": 100,
+  "test_mae_min": 2.5472509582852187
+ },
+ "delivery_nn": {
+  "task": "status: on time / late / very late",
+  "architecture": "8-16-8-3 ReLU/Softmax",
+  "lr": 0.05,
+  "batch": 32,
+  "epochs": 200,
+  "best_epoch": 117,
+  "test_accuracy": 0.8088888888888889
+ },
+ "delivery_nn_l2_small": {
+  "task": "status, trained on 200 missions",
+  "architecture": "8-128-128-3",
+  "l2": 0.03,
+  "epochs": 400,
+  "test_accuracy": 0.78
+ },
+ "door_cnn": {
+  "task": "door digit 0-9",
+  "optimiser": "Adam lr 0.01",
+  "epochs": 40,
+  "test_accuracy": 0.9777777791023254,
+  "note": "Saved by a separate training run (save_models.py) with the same settings as run_cnn.py. The report, notebook and results/cnn_results.json give 97.0% (262/270) from the run_cnn.py run; PyTorch training is not bit-for-bit reproducible across runs and computers."
+ },
+ "pixel_mlp": {
+  "task": "door digit 0-9 (baseline)",
+  "optimiser": "Adam lr 0.01",
+  "epochs": 40,
+  "test_accuracy": 0.9814814925193787
+ }
+}
